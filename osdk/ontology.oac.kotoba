@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2399
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mineralwoolplantoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2399")
+  (:iri-base "https://itonami.cloud/ns/mineral-wool-plant-operations#")
+
+  (class :mineral-wool-plant-operations/MeltingFurnace
+    (:extends [:kotoba/Resource])
+    (:implements [:mineral-wool-plant-operations/DomainGovernedArtifact])
+    (:primary-key :mineral-wool-plant-operations/entityId)
+    (:required [:mineral-wool-plant-operations/entityId :mineral-wool-plant-operations/furnaceCode :mineral-wool-plant-operations/chargeComposition :mineral-wool-plant-operations/meltTemperatureCelsius :mineral-wool-plant-operations/targetTemperatureCelsius :mineral-wool-plant-operations/isOperational :mineral-wool-plant-operations/lastCalibration])
+    (:invariant "A melting furnace must never exceed its targetTemperatureCelsius by more than 5% without a governor-approved override logged in the audit le")
+    (:meaning "governor"))
+
+  (class :mineral-wool-plant-operations/FiberizingLine
+    (:extends [:kotoba/Resource])
+    (:implements [:mineral-wool-plant-operations/DomainGovernedArtifact])
+    (:primary-key :mineral-wool-plant-operations/entityId)
+    (:required [:mineral-wool-plant-operations/entityId :mineral-wool-plant-operations/lineCode :mineral-wool-plant-operations/atomizerRpm :mineral-wool-plant-operations/fiberLengthMm :mineral-wool-plant-operations/isOperational :mineral-wool-plant-operations/lastMaintenance])
+    (:invariant "Fiber length must remain within 40-80mm; deviations trigger an advisory recommendation before any line speed adjustment.")
+    (:meaning "advisor"))
+
+  (class :mineral-wool-plant-operations/BinderApplicationStation
+    (:extends [:kotoba/Resource])
+    (:implements [:mineral-wool-plant-operations/DomainGovernedArtifact])
+    (:primary-key :mineral-wool-plant-operations/entityId)
+    (:required [:mineral-wool-plant-operations/entityId :mineral-wool-plant-operations/stationCode :mineral-wool-plant-operations/binderType :mineral-wool-plant-operations/binderRatioPercent :mineral-wool-plant-operations/isOperational :mineral-wool-plant-operations/lastCalibration])
+    (:invariant "Cure temperature must stay within ±10°C of setpoint; sustained deviation beyond 60 seconds escalates to the governor for intervention.")
+    (:meaning "monitor"))
+
+  (class :mineral-wool-plant-operations/CuringOven
+    (:extends [:kotoba/Resource])
+    (:implements [:mineral-wool-plant-operations/DomainGovernedArtifact])
+    (:primary-key :mineral-wool-plant-operations/entityId)
+    (:required [:mineral-wool-plant-operations/entityId :mineral-wool-plant-operations/ovenCode :mineral-wool-plant-operations/cureTemperatureCelsius :mineral-wool-plant-operations/cureDurationSeconds :mineral-wool-plant-operations/isOperational :mineral-wool-plant-operations/lastCalibration])
+    (:invariant "Every audit ledger entry must be immutable once recorded; no update action may modify an entry where isImmutable is true.")
+    (:meaning "guard"))
+
+  (class :mineral-wool-plant-operations/ProductionBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:mineral-wool-plant-operations/DomainGovernedArtifact])
+    (:primary-key :mineral-wool-plant-operations/entityId)
+    (:required [:mineral-wool-plant-operations/entityId :mineral-wool-plant-operations/batchCode :mineral-wool-plant-operations/productSku :mineral-wool-plant-operations/quantityKg :mineral-wool-plant-operations/status :mineral-wool-plant-operations/startedAt :mineral-wool-plant-operations/completedAt])
+    (:invariant "A production batch cannot be marked completed unless it has at least one audit ledger entry referencing it, ensuring full traceability.")
+    (:meaning "enforcer"))
+
+  (class :mineral-wool-plant-operations/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:mineral-wool-plant-operations/DomainGovernedArtifact])
+    (:primary-key :mineral-wool-plant-operations/entityId)
+    (:required [:mineral-wool-plant-operations/entityId :mineral-wool-plant-operations/eventCode :mineral-wool-plant-operations/actorId :mineral-wool-plant-operations/decisionSummary :mineral-wool-plant-operations/isImmutable :mineral-wool-plant-operations/recordedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only immutable record of a governance decision or operational event in the plant operations ledger."))
+
+  (relation :mineral-wool-plant-operations/meltingFurnaceFeedsFiberizingLine
+    (:from :mineral-wool-plant-operations/MeltingFurnace)
+    (:to :mineral-wool-plant-operations/FiberizingLine)
+    (:foreign-key :mineral-wool-plant-operations/entityId))
+
+  (relation :mineral-wool-plant-operations/fiberizingLineFeedsBinderStation
+    (:from :mineral-wool-plant-operations/FiberizingLine)
+    (:to :mineral-wool-plant-operations/BinderApplicationStation)
+    (:foreign-key :mineral-wool-plant-operations/entityId))
+
+  (relation :mineral-wool-plant-operations/binderStationFeedsCuringOven
+    (:from :mineral-wool-plant-operations/BinderApplicationStation)
+    (:to :mineral-wool-plant-operations/CuringOven)
+    (:foreign-key :mineral-wool-plant-operations/entityId))
+
+  (relation :mineral-wool-plant-operations/productionBatchTraversesMeltingFurnace
+    (:from :mineral-wool-plant-operations/ProductionBatch)
+    (:to :mineral-wool-plant-operations/MeltingFurnace)
+    (:foreign-key :mineral-wool-plant-operations/entityId))
+
+  (relation :mineral-wool-plant-operations/auditLedgerEntryReferencesProductionBatch
+    (:from :mineral-wool-plant-operations/AuditLedgerEntry)
+    (:to :mineral-wool-plant-operations/ProductionBatch)
+    (:foreign-key :mineral-wool-plant-operations/entityId))
+
+  (action :mineral-wool-plant-operations/log-production-batch-start
+    (:target :mineral-wool-plant-operations/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the start of a new production batch, setting status to in-progress and capturing the startedAt timestamp."))
+
+  (action :mineral-wool-plant-operations/complete-production-batch
+    (:target :mineral-wool-plant-operations/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a production batch as completed, records the completedAt timestamp, and triggers an audit ledger entry."))
+
+  (action :mineral-wool-plant-operations/calibrate-melting-furnace
+    (:target :mineral-wool-plant-operations/MeltingFurnace)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the lastCalibration timestamp and resets the thermocouple offset for the specified furnace."))
+
+  (action :mineral-wool-plant-operations/append-audit-ledger-entry
+    (:target :mineral-wool-plant-operations/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new immutable entry to the audit ledger recording a governance decision or operational event."))
+
+  (action :mineral-wool-plant-operations/reject-production-batch
+    (:target :mineral-wool-plant-operations/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets batch status to rejected and creates an audit ledger entry documenting the rejection reason."))
+
+)
