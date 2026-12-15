@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-239-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic2399",
+  "ontologySha256": "d3187459e0f7f43419c9920aaa8f0bdda1a05c9d452e5a7988c21df86a83b835",
+  "ontologyMetadataSha256": "77511df95e8722efc33e2875615e3b3af70bb0ea2dda66402154440fd052868c",
+  "sdkTreeSha256": "adabf5d19fe5c0f60967ab7c00ffee496fb803d7c399482ac6d84b6e31e53634",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6536f53e01a13a5bfed7d5c7500872c4544416ba865a20583c0699e9998fb6a9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "467f88926568ad75544a70ae2086106a41a88dbba6d04594837c33df40888825"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a51242cb14349a9998ec50db1ee6e9dee81b1f47a08434f44cf79b1672197d86"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditLedgerEntry.ts",
+      "sha256": "1f1fb10c7f46a0bf5aac03210479b6b656cdcc15f60ee160374e02a7e57454c7"
+    },
+    {
+      "path": "sdk/ontology/actions/calibrateMeltingFurnace.ts",
+      "sha256": "0bfcb3779369601da5d9a68ea2371d54e4bd7b82a3de939d78393fb6bd173b3f"
+    },
+    {
+      "path": "sdk/ontology/actions/completeProductionBatch.ts",
+      "sha256": "5515ba5fbc1ee3db1150c3aa95b58dee58834b97f75dc1325fe67f123c000443"
+    },
+    {
+      "path": "sdk/ontology/actions/logProductionBatchStart.ts",
+      "sha256": "02f1d687943201673dc4fbb8a2ed8f8ad00890e078cffe1bc3ff4033d11db26f"
+    },
+    {
+      "path": "sdk/ontology/actions/rejectProductionBatch.ts",
+      "sha256": "c9982e15f0771b3930ee3099e2ddb32a264561b19af01c8e8a26877495794168"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "4312027ae4186037cb41706322b3a6691525650ab829e878d14c5b04ba308884"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4a06b843838b9536f0d5b6d1a89de32f3391d5d1da1c493469107313f049b151"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "38c2f40e0939d84a5958fdb68e2fae31725467eeaac0fe73941bcf09162bbe8c"
+    },
+    {
+      "path": "sdk/ontology/objects/BinderApplicationStation.ts",
+      "sha256": "4f11489ff5681b4dbfb84979be13a699b0fd9b235e8c56f6bfa763ec65767b28"
+    },
+    {
+      "path": "sdk/ontology/objects/CuringOven.ts",
+      "sha256": "a86d596dd6f39ab3967a50ab16b57158106cf5e0bc446a10ad8ca6d60a39adfd"
+    },
+    {
+      "path": "sdk/ontology/objects/FiberizingLine.ts",
+      "sha256": "f7fd00b81207643bfdffaeb9b44a99dcc4a4ef440588064cb7f22d9ef24686c3"
+    },
+    {
+      "path": "sdk/ontology/objects/MeltingFurnace.ts",
+      "sha256": "6e2c4575e2cdf96f25682f86d724685a0788e769426803a8e8978476f5162516"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionBatch.ts",
+      "sha256": "8ab32a0ac679070d3a87e367affacc3d2ec36f405c662374491cc171cbd4de94"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
