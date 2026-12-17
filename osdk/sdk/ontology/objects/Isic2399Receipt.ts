@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FiberizingLine } from './FiberizingLine.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic2399SchemeEntry } from './Isic2399SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MeltingFurnace {
+export namespace Isic2399Receipt {
   export type PropertyKeys =
-    | 'chargeComposition'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'furnaceCode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastCalibration'
-    | 'meltTemperatureCelsius'
-    | 'targetTemperatureCelsius'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly batchRecord: $SingleLinkAccessor<ProductionBatch>;
-    readonly downstreamLines: FiberizingLine.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2399SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChargeComposition'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chargeComposition: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,21 +58,9 @@ export namespace MeltingFurnace {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FurnaceCode'
-     */
-    readonly furnaceCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +70,39 @@ export namespace MeltingFurnace {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCalibration'
+     *   display name: 'ReceiptId'
      */
-    readonly lastCalibration: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MeltTemperatureCelsius'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly meltTemperatureCelsius: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetTemperatureCelsius'
+     *   display name: 'RootCid'
      */
-    readonly targetTemperatureCelsius: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace MeltingFurnace {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MeltingFurnace, MeltingFurnace.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2399Receipt, Isic2399Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MeltingFurnace.Props = keyof MeltingFurnace.Props,
-  > = $Osdk.Instance<MeltingFurnace, OPTIONS, K>;
+    K extends keyof Isic2399Receipt.Props = keyof Isic2399Receipt.Props,
+  > = $Osdk.Instance<Isic2399Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MeltingFurnace.Props = keyof MeltingFurnace.Props,
+    K extends keyof Isic2399Receipt.Props = keyof Isic2399Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MeltingFurnace extends $ObjectTypeDefinition {
+export interface Isic2399Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MeltingFurnace';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2399Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MeltingFurnace.ObjectSet;
-    props: MeltingFurnace.Props;
-    linksType: MeltingFurnace.Links;
-    strictProps: MeltingFurnace.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MeltingFurnace';
-    description: 'A raw-material melting furnace in a mineral wool production line, tracking charge composition, temperature profile, and melt quality.';
-    displayName: 'Melting Furnace';
+    objectSet: Isic2399Receipt.ObjectSet;
+    props: Isic2399Receipt.Props;
+    linksType: Isic2399Receipt.Links;
+    strictProps: Isic2399Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2399Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2399.';
+    displayName: 'ISIC-2399 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface MeltingFurnace extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batchRecord: $ObjectMetadata.Link<ProductionBatch, false>;
-      downstreamLines: $ObjectMetadata.Link<FiberizingLine, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic2399SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChargeComposition'
+       *   display name: 'CanonicalTargetId'
        */
-      chargeComposition: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,21 +193,9 @@ export interface MeltingFurnace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FurnaceCode'
-       */
-      furnaceCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +205,39 @@ export interface MeltingFurnace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'OntologyVerificationState'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCalibration'
+       *   display name: 'ReceiptId'
        */
-      lastCalibration: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeltTemperatureCelsius'
+       *   display name: 'RepositoryAnchorId'
        */
-      meltTemperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetTemperatureCelsius'
+       *   display name: 'RootCid'
        */
-      targetTemperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface MeltingFurnace extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MeltingFurnace';
+    rid: 'ri.Isic2399Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MeltingFurnace = {
+export const Isic2399Receipt = {
   type: 'object',
-  apiName: 'MeltingFurnace',
+  apiName: 'Isic2399Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MeltingFurnace',
+    rid: 'ri.Isic2399Receipt',
   },
-} satisfies MeltingFurnace & { internalDoNotUseMetadata: { rid: string } } as MeltingFurnace;
+} satisfies Isic2399Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2399Receipt;

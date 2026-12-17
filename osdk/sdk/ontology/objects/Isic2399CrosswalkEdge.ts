@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FiberizingLine } from './FiberizingLine.js';
-import type { CuringOven } from './CuringOven.js';
+import type { Isic2399ConceptNode } from './Isic2399ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BinderApplicationStation {
+export namespace Isic2399CrosswalkEdge {
   export type PropertyKeys =
-    | 'binderRatioPercent'
-    | 'binderType'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastCalibration'
-    | 'stationCode'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly downstreamOvens: CuringOven.ObjectSet;
-    readonly sourceLine: $SingleLinkAccessor<FiberizingLine>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2399ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BinderRatioPercent'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly binderRatioPercent: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BinderType'
+     *   display name: 'ConceptNodeId'
      */
-    readonly binderType: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +58,15 @@ export namespace BinderApplicationStation {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +82,33 @@ export namespace BinderApplicationStation {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'MappingRelation'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCalibration'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastCalibration: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StationCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stationCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace BinderApplicationStation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BinderApplicationStation, BinderApplicationStation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2399CrosswalkEdge, Isic2399CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BinderApplicationStation.Props = keyof BinderApplicationStation.Props,
-  > = $Osdk.Instance<BinderApplicationStation, OPTIONS, K>;
+    K extends keyof Isic2399CrosswalkEdge.Props = keyof Isic2399CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2399CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BinderApplicationStation.Props = keyof BinderApplicationStation.Props,
+    K extends keyof Isic2399CrosswalkEdge.Props = keyof Isic2399CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BinderApplicationStation extends $ObjectTypeDefinition {
+export interface Isic2399CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BinderApplicationStation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2399CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BinderApplicationStation.ObjectSet;
-    props: BinderApplicationStation.Props;
-    linksType: BinderApplicationStation.Links;
-    strictProps: BinderApplicationStation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'BinderApplicationStation';
-    description: 'A station where resin binder is applied to mineral wool fibers to hold them in shape.';
-    displayName: 'Binder Application Station';
+    objectSet: Isic2399CrosswalkEdge.ObjectSet;
+    props: Isic2399CrosswalkEdge.Props;
+    linksType: Isic2399CrosswalkEdge.Links;
+    strictProps: Isic2399CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2399CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2399 concepts to external registries.';
+    displayName: 'ISIC-2399 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface BinderApplicationStation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      downstreamOvens: $ObjectMetadata.Link<CuringOven, true>;
-      sourceLine: $ObjectMetadata.Link<FiberizingLine, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic2399ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BinderRatioPercent'
+       *   display name: 'CanonicalTargetId'
        */
-      binderRatioPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BinderType'
+       *   display name: 'ConceptNodeId'
        */
-      binderType: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +193,15 @@ export interface BinderApplicationStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +217,33 @@ export interface BinderApplicationStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'MappingRelation'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCalibration'
+       *   display name: 'OntologyVerificationState'
        */
-      lastCalibration: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StationCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      stationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface BinderApplicationStation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.BinderApplicationStation';
+    rid: 'ri.Isic2399CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BinderApplicationStation = {
+export const Isic2399CrosswalkEdge = {
   type: 'object',
-  apiName: 'BinderApplicationStation',
+  apiName: 'Isic2399CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BinderApplicationStation',
+    rid: 'ri.Isic2399CrosswalkEdge',
   },
-} satisfies BinderApplicationStation & { internalDoNotUseMetadata: { rid: string } } as BinderApplicationStation;
+} satisfies Isic2399CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2399CrosswalkEdge;
